@@ -5,7 +5,7 @@ export default class GenericEstimationProvider extends EstimationProvider {
 
 	fraction(token) {
 		const FractionHP = game.settings.get("healthEstimate", "core.custom.FractionHP");
-		const hpPath = `actor.system.${FractionHP.replace(/^(actor\.)?(system\.)?/, "")}`;
+		const hpPath = FractionHP ? `actor.system.${FractionHP.replace(/^(actor\.)?(system\.)?/, "")}` : "";
 		let hp;
 		if (hpPath) {
 			hp = foundry.utils.getProperty(token, hpPath);
@@ -31,10 +31,11 @@ export default class GenericEstimationProvider extends EstimationProvider {
 	}
 
 	get settings() {
+		const { primaryTokenAttribute } = game.system;
 		return {
 			"core.custom.FractionHP": {
 				type: String,
-				default: "",
+				default: primaryTokenAttribute || "",
 			},
 			"core.custom.FractionMath": {
 				type: Number,
