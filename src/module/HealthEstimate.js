@@ -342,6 +342,7 @@ export class HealthEstimate {
 			const stage = this.getStage(token, fraction);
 			const { estimate } = stage;
 			const isDead = this.isDead(token, estimate.value);
+			const label = isDead ? this.deathStateName : estimate.label;
 
 			let { index } = stage;
 
@@ -351,7 +352,6 @@ export class HealthEstimate {
 				index = Math.max(0, Math.ceil((this.colors.length - 1) * fraction));
 			}
 
-			estimate.label = isDead ? this.deathStateName : estimate.label;
 			if (isDead) {
 				color = this.deadColor;
 				stroke = this.deadOutline;
@@ -360,7 +360,7 @@ export class HealthEstimate {
 				stroke = this.outline[index];
 				if (token.document.disposition === -2) stroke = CONFIG.Canvas.dispositionColors.SECRET;
 			}
-			desc = this.hideEstimate(token) ? `${estimate.label}*` : estimate.label;
+			desc = this.hideEstimate(token) ? `${label}*` : label;
 			return { desc, color, stroke };
 		} catch(err) {
 			console.error(
