@@ -343,6 +343,7 @@ export class HealthEstimate {
 			const stage = this.getStage(token, fraction);
 			const { estimate } = stage;
 			const isDead = this.isDead(token, estimate.value);
+			const label = isDead ? this.deathStateName : estimate.label;
 
 			let { index } = stage;
 
@@ -352,7 +353,6 @@ export class HealthEstimate {
 				index = Math.max(0, Math.ceil((this.colors.length - 1) * fraction));
 			}
 
-			estimate.label = isDead ? this.deathStateName : estimate.label;
 			if (isDead) {
 				color = this.deadColor;
 				stroke = this.deadOutline;
