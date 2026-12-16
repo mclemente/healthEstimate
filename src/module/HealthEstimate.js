@@ -35,7 +35,6 @@ export class HealthEstimate {
 		// Actor
 		Hooks.on("deleteActor", HealthEstimate.deleteActor);
 		Hooks.on("deleteToken", HealthEstimate.deleteToken.bind(this));
-		Hooks.on("deleteActiveEffect", HealthEstimate.deleteActiveEffect.bind(this));
 
 		// Rendering
 		Hooks.on(
@@ -540,14 +539,12 @@ export class HealthEstimate {
 		const scale = () => {
 			const zoomLevel = Math.min(1, pan.scale);
 			if (this.lastZoom !== zoomLevel) {
-				canvas.tokens?.placeables
-					.filter((token) => this._cache[token.id]?.visible)
-					.forEach((token) => {
-						const estimate = this._cache[token.id];
-						if (estimate?._texture) {
-							estimate.style.fontSize = this.scaledFontSize;
-						}
-					});
+				for (const token of canvas.tokens?.placeables ?? []) {
+					const estimate = this._cache[token.id];
+					if (estimate?.visible && estimate._texture) {
+						estimate.style.fontSize = this.scaledFontSize;
+					}
+				}
 			}
 			this.lastZoom = zoomLevel;
 		};
@@ -562,8 +559,11 @@ export class HealthEstimate {
 	// /////////
 
 	static deleteActor(actorDocument, options, userId) {
-		let tokens = canvas.tokens?.placeables.filter((e) => e.document.actorId === actorDocument.id);
-		tokens.forEach((token) => token.refresh());
+		for (const token of canvas.tokens?.placeables ?? []) {
+			if (token.document.actorId === actorDocument.id) {
+				token.refresh();
+			}
+		}
 	}
 
 	static deleteToken(tokenDocument, options, userId) {
@@ -572,15 +572,6 @@ export class HealthEstimate {
 		delete this._cache[tokenDocument.id];
 		estimate.parent?.removeChild(estimate);
 		estimate.destroy();
-	}
-
-	static deleteActiveEffect(activeEffect, options, userId) {
-		if (activeEffect.img === this.deathMarker) {
-			let tokens = canvas.tokens?.placeables.filter((e) => e.actor && e.actor.id === activeEffect.parent.id);
-			for (let token of tokens) {
-				if (token.document.flags?.healthEstimate?.dead) token.document.unsetFlag("healthEstimate", "dead");
-			}
-		}
 	}
 
 	// /////////
