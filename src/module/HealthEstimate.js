@@ -1,5 +1,4 @@
-import * as providers from "./providers/_module.js";
-import { providerKeys } from "./providers/_shared.js";
+import { providerKeys } from "./providers/_providerKeys.js";
 import { registerSettings } from "./settings.js";
 import { addSetting, repositionTooltip } from "./utils.js";
 
@@ -7,14 +6,10 @@ export class HealthEstimate {
 	constructor() {
 		game.healthEstimate = this;
 		// Set the module's provider.
-		const providerString = providerKeys[game.system.id]
-			?? Object.keys(providers)
-				.map((key) => key.replace(/EstimationProvider$/, ""))
-				.find((provider) => provider === game.system.id)
-			?? "Generic";
+		const provider = providerKeys[game.system.id] ?? providerKeys.Generic;
 
 		/** @type {EstimateProvider} */
-		this.provider = new providers[`${providerString}EstimationProvider`]();
+		this.provider = new provider();
 		this.provider.parent = this;
 		registerSettings();
 
