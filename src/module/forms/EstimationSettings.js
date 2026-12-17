@@ -140,8 +140,8 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 		labelCell.dataset.action = "addCell";
 		lastRow.innerHTML = `
 			<td colspan="3" class="add-cell">
-				<a data-action="addEstimation">
-					<i class="fas fa-plus" data-idx="${index}"></i>
+				<a data-action="addEstimation" data-idx="${index}">
+					<i class="fas fa-plus"></i>
 					${_loc("healthEstimate.core.estimationSettings.AddEstimate")}
 				</a>
 			</td>
@@ -280,21 +280,14 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 		const prio = event.target?.dataset.prio === "increase" ? -1 : 1;
 		const idx = Number(event.target?.dataset.idx);
 
-		const arraymove = (arr, fromIndex, toIndex) => {
-			const element = arr[fromIndex];
-			arr.splice(fromIndex, 1);
-			arr.splice(toIndex, 0, element);
-		};
-
-		arraymove(this.estimations, idx, idx + prio);
+		this.estimations.splice(idx + prio, 0, ...this.estimations.splice(idx, 1));
 		this.tabGroups.main = String(Number(idx) - 1);
 		this.render();
 	}
 
 	static addEstimation(event) {
-		// Fix for clicking either the A or I tag
-		const idx = Number(event.target?.dataset.idx ?? event.target?.children[0]?.dataset.idx);
-		this.estimations[idx].estimates.push({ label: "Custom", value: 100 });
+		const idx = Number(event.target?.dataset.idx);
+		this.estimations[idx].estimates.push({ label: _loc("healthEstimate.core.custom.label"), value: 100 });
 		this.render();
 	}
 

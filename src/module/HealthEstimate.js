@@ -1,5 +1,4 @@
-import * as providers from "./providers/_module.js";
-import { providerKeys } from "./providers/_shared.js";
+import { providerKeys } from "./providers/_providerKeys.js";
 import { registerSettings } from "./settings.js";
 import { addSetting, repositionTooltip } from "./utils.js";
 
@@ -7,14 +6,10 @@ export class HealthEstimate {
 	constructor() {
 		game.healthEstimate = this;
 		// Set the module's provider.
-		const providerString = providerKeys[game.system.id]
-			?? Object.keys(providers)
-				.map((key) => key.replace(/EstimationProvider$/, ""))
-				.find((provider) => provider === game.system.id)
-			?? "Generic";
+		const provider = providerKeys[game.system.id] ?? providerKeys.Generic;
 
 		/** @type {EstimateProvider} */
-		this.provider = new providers[`${providerString}EstimationProvider`]();
+		this.provider = new provider();
 		this.provider.parent = this;
 		registerSettings();
 
@@ -40,7 +35,6 @@ export class HealthEstimate {
 		// Actor
 		Hooks.on("deleteActor", HealthEstimate.deleteActor);
 		Hooks.on("deleteToken", HealthEstimate.deleteToken.bind(this));
-		Hooks.on("deleteActiveEffect", HealthEstimate.deleteActiveEffect.bind(this));
 
 		// Rendering
 		Hooks.on(
@@ -348,6 +342,7 @@ export class HealthEstimate {
 			const stage = this.getStage(token, fraction);
 			const { estimate } = stage;
 			const isDead = this.isDead(token, estimate.value);
+			const label = isDead ? this.deathStateName : estimate.label;
 
 			let { index } = stage;
 
@@ -357,7 +352,6 @@ export class HealthEstimate {
 				index = Math.max(0, Math.ceil((this.colors.length - 1) * fraction));
 			}
 
-			estimate.label = isDead ? this.deathStateName : estimate.label;
 			if (isDead) {
 				color = this.deadColor;
 				stroke = this.deadOutline;
@@ -366,7 +360,7 @@ export class HealthEstimate {
 				stroke = this.outline[index];
 				if (token.document.disposition === -2) stroke = CONFIG.Canvas.dispositionColors.SECRET;
 			}
-			desc = this.hideEstimate(token) ? `${estimate.label}*` : estimate.label;
+			desc = this.hideEstimate(token) ? `${label}*` : label;
 			return { desc, color, stroke };
 		} catch(err) {
 			console.error(
@@ -493,7 +487,6 @@ export class HealthEstimate {
 			hideVehicleHP: game.settings.get("healthEstimate", "core.hideVehicleHP"),
 		};
 
-		this.descriptions = game.settings.get("healthEstimate", "core.stateNames").split(/[,;]\s*/);
 		this.estimations = game.settings.get("healthEstimate", "core.estimations");
 		this.deathStateName = game.settings.get("healthEstimate", "core.deathStateName");
 		this.showDead = game.settings.get("healthEstimate", "core.deathState");
@@ -545,14 +538,12 @@ export class HealthEstimate {
 		const scale = () => {
 			const zoomLevel = Math.min(1, pan.scale);
 			if (this.lastZoom !== zoomLevel) {
-				canvas.tokens?.placeables
-					.filter((token) => this._cache[token.id]?.visible)
-					.forEach((token) => {
-						const estimate = this._cache[token.id];
-						if (estimate?._texture) {
-							estimate.style.fontSize = this.scaledFontSize;
-						}
-					});
+				for (const token of canvas.tokens?.placeables ?? []) {
+					const estimate = this._cache[token.id];
+					if (estimate?.visible && estimate._texture) {
+						estimate.style.fontSize = this.scaledFontSize;
+					}
+				}
 			}
 			this.lastZoom = zoomLevel;
 		};
@@ -567,8 +558,11 @@ export class HealthEstimate {
 	// /////////
 
 	static deleteActor(actorDocument, options, userId) {
-		let tokens = canvas.tokens?.placeables.filter((e) => e.document.actorId === actorDocument.id);
-		tokens.forEach((token) => token.refresh());
+		for (const token of canvas.tokens?.placeables ?? []) {
+			if (token.document.actorId === actorDocument.id) {
+				token.refresh();
+			}
+		}
 	}
 
 	static deleteToken(tokenDocument, options, userId) {
@@ -577,15 +571,6 @@ export class HealthEstimate {
 		delete this._cache[tokenDocument.id];
 		estimate.parent?.removeChild(estimate);
 		estimate.destroy();
-	}
-
-	static deleteActiveEffect(activeEffect, options, userId) {
-		if (activeEffect.img === this.deathMarker) {
-			let tokens = canvas.tokens?.placeables.filter((e) => e.actor && e.actor.id === activeEffect.parent.id);
-			for (let token of tokens) {
-				if (token.document.flags?.healthEstimate?.dead) token.document.unsetFlag("healthEstimate", "dead");
-			}
-		}
 	}
 
 	// /////////

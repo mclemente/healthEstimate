@@ -1,3 +1,13 @@
+function registerSetting(key, data, config) {
+	game.settings.register("healthEstimate", key, {
+		name: _loc(`healthEstimate.${key}.name`),
+		hint: _loc(`healthEstimate.${key}.hint`),
+		scope: "world",
+		config,
+		...data,
+	});
+}
+
 /**
  * Shorthand for game.settings.register().
  * Default data: {scope: "world", config: true}
@@ -6,13 +16,7 @@
  * @param {object} data
  */
 export function addSetting(key, data) {
-	const commonData = {
-		name: _loc(`healthEstimate.${key}.name`),
-		hint: _loc(`healthEstimate.${key}.hint`),
-		scope: "world",
-		config: true,
-	};
-	game.settings.register("healthEstimate", key, Object.assign(commonData, data));
+	registerSetting(key, data, true);
 }
 
 /**
@@ -23,13 +27,7 @@ export function addSetting(key, data) {
  * @param {object} data
  */
 export function addMenuSetting(key, data) {
-	const commonData = {
-		name: _loc(`healthEstimate.${key}.name`),
-		hint: _loc(`healthEstimate.${key}.hint`),
-		scope: "world",
-		config: false,
-	};
-	game.settings.register("healthEstimate", key, Object.assign(commonData, data));
+	registerSetting(key, data, false);
 }
 
 /**
