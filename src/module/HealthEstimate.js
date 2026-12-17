@@ -487,7 +487,6 @@ export class HealthEstimate {
 			hideVehicleHP: game.settings.get("healthEstimate", "core.hideVehicleHP"),
 		};
 
-		this.descriptions = game.settings.get("healthEstimate", "core.stateNames").split(/[,;]\s*/);
 		this.estimations = game.settings.get("healthEstimate", "core.estimations");
 		this.deathStateName = game.settings.get("healthEstimate", "core.deathStateName");
 		this.showDead = game.settings.get("healthEstimate", "core.deathState");

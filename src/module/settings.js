@@ -50,11 +50,8 @@ export const registerSettings = function () {
 		},
 	});
 	/* Settings for the main settings menu */
-	addSetting("core.stateNames", {
-		type: String,
-		default: "",
-		config: false,
-	});
+
+	const provider = game.healthEstimate.provider;
 
 	const estimationFields = {
 		name: new StringField({ label: "DOCUMENT.FIELDS.name.label", localize: true }),
@@ -71,7 +68,7 @@ export const registerSettings = function () {
 		),
 		actorTypes: new SetField(new StringField({
 			choices: Object.fromEntries(CONFIG.Actor.documentClass.TYPES
-				.filter((t) => t !== "base" && !game.healthEstimate.provider.filteredTypes.includes(t))
+				.filter((t) => t !== "base" && !provider.filteredTypes.includes(t))
 				.map((t) => {
 					let label = CONFIG.Actor.typeLabels[t];
 					label = label && game.i18n.has(label) ? _loc(label) : t;
@@ -96,15 +93,15 @@ export const registerSettings = function () {
 			stacked: true
 		})
 	};
-	if (game.healthEstimate.provider.extraEstimationFields) {
-		Object.assign(estimationFields, game.healthEstimate.provider.extraEstimationFields);
+	if (provider.extraEstimationFields) {
+		Object.assign(estimationFields, provider.extraEstimationFields);
 	}
 	addMenuSetting("core.estimations", {
 		type: new ArrayField(
 			new SchemaField(estimationFields),
 			{
 				empty: false,
-				initial: game.healthEstimate.provider.estimations
+				initial: provider.estimations
 			}
 		),
 		onChange: (value) => {
@@ -128,11 +125,11 @@ export const registerSettings = function () {
 	});
 
 	addSetting("core.addTemp", {
-		config: game.healthEstimate.provider.addTemp,
+		config: provider.addTemp,
 		type: Boolean,
 		default: false,
 	});
-	const breakOnZeroMaxHP = game.healthEstimate.provider.breakOnZeroMaxHP;
+	const breakOnZeroMaxHP = provider.breakOnZeroMaxHP;
 	addSetting("core.breakOnZeroMaxHP", {
 		config: breakOnZeroMaxHP !== false,
 		type: new StringField({
@@ -149,7 +146,7 @@ export const registerSettings = function () {
 	addSetting("core.hideVehicleHP", {
 		name: "healthEstimate.PF2E.hideVehicleHP.name",
 		hint: "healthEstimate.PF2E.hideVehicleHP.hint",
-		config: game.healthEstimate.provider.vehicleConfig,
+		config: provider.vehicleConfig,
 		type: Boolean,
 		default: false,
 	});
@@ -191,21 +188,21 @@ export const registerSettings = function () {
 		},
 	});
 	addMenuSetting("core.deathState", {
-		hint: game.healthEstimate.provider.deathMarker.config
+		hint: provider.deathMarker.config
 			? _loc("healthEstimate.core.deathState.hint1", {
 				setting: _loc("healthEstimate.core.deathStateName.name"),
 				setting2: _loc("healthEstimate.core.deathMarker.name"),
 			})
 			: _loc("healthEstimate.core.deathState.hint2", { setting: _loc("healthEstimate.core.deathStateName.name") }),
 		type: Boolean,
-		default: game.healthEstimate.provider.deathState,
+		default: provider.deathState,
 		onChange: (value) => {
 			game.healthEstimate.showDead = value;
 		},
 	});
 	addMenuSetting("core.deathStateName", {
 		type: String,
-		default: game.healthEstimate.provider.deathStateName,
+		default: provider.deathStateName,
 		onChange: (value) => {
 			game.healthEstimate.deathStateName = value;
 		},
@@ -220,7 +217,7 @@ export const registerSettings = function () {
 	});
 	addMenuSetting("core.deathMarker", {
 		type: String,
-		default: game.healthEstimate.provider.deathMarker.default,
+		default: provider.deathMarker.default,
 		onChange: (value) => {
 			game.healthEstimate.deathMarker = value;
 		},
