@@ -180,6 +180,8 @@ module.exports = {
 		PIXI: false,
 	},
 
+	ignorePatterns: ["dist/**", "foundry/**", "src/lib/**"],
+
 	overrides: [
 		{
 			files: ["./*.js", "./*.cjs", "./*.mjs"],
