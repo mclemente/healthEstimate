@@ -287,7 +287,7 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 
 	static addEstimation(event) {
 		const idx = Number(event.target?.dataset.idx);
-		this.estimations[idx].estimates.push({ label: "Custom", value: 100 });
+		this.estimations[idx].estimates.push({ label: _loc("healthEstimate.core.custom.label"), value: 100 });
 		this.render();
 	}
 
