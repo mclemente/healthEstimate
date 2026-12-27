@@ -59,6 +59,8 @@ export default class D35EEstimationProvider extends EstimationProvider {
 
 	organicTypes = ["character", "npc"];
 
+	vehicleConfig = true;
+
 	vehicleTypes = ["object"];
 
 	fraction(token) {
