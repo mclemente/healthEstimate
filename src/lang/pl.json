@@ -2,9 +2,9 @@
 	"healthEstimate": {
 		"SETTINGS": {
 			"display": {
-				"name": "Wyświetl Szacunki",
+				"name": "Wyświetlanie opisów stanu",
 				"options": {
-					"default": "Po najechaniu myszką",
+					"default": "Po najechaniu kursorem",
 					"nameplate": "Koloruj nazwy",
 					"disabled": "Nigdy nie pokazuj",
 					"always": "Zawsze pokazuj"
@@ -15,135 +15,136 @@
 			"sample": "Przykład",
 			"custom": {
 				"FractionHP": {
-					"name": "Ścieżka do atrybutu Punktów Życia",
-					"hint": "Twój system może używać innej ścieżki do danych. Jeżeli Szacunki nie wyświetlają się poprawnie, wpisz ścieżkę do poprawnej wartości."
+					"name": "Ścieżka do atrybutu Punktów Wytrzymałości",
+					"hint": "Twój system gry może zapisywać dane w innym miejscu. Jeśli opis stanu jest nieprawidłowy, podaj ścieżkę do właściwego atrybutu."
 				},
 				"FractionMath": {
-					"name": "Równanie ułamkowe",
+					"name": "Wzór na poziom zdrowia",
 					"choices": {
-						"0": "(Obecne PŻ)/(Maks. PŻ)",
-						"1": "(Maks. PŻ - Obecne PŻ)/(Maks. PŻ)"
+						"0": "(Bieżące PW)/(Maks. PW)",
+						"1": "(Maks. PW – bieżące PW)/(Maks. PW)"
 					},
-					"hint": "Równanie PŻ twojego systemu może być inne niż domyślne, wybierz równanie używane celem oszacowania części życia."
-				}
+					"hint": "Twój system gry może inaczej obliczać PW. Wybierz wzór, według którego moduł ma ustalać stan zdrowia."
+				},
+				"label": "Własne"
 			},
 			"estimates": {
-				"plural": "Przybliżenia",
-				"worst": "Najgorsze",
-				"best": "Najlepsze",
+				"plural": "Opisy stanu",
+				"worst": "Najgorszy",
+				"best": "Najlepszy",
 				"states": {
 					"0": "Nieprzytomny",
-					"1": "Bliski Śmierci",
-					"2": "Ciężko Ranny",
+					"1": "Bliski śmierci",
+					"2": "Ciężko ranny",
 					"3": "Ranny",
-					"4": "Ledwo Draśnięty",
+					"4": "Ledwie draśnięty",
 					"5": "Nietknięty"
 				},
 				"vehicles": {
 					"0": "Zniszczony",
-					"1": "W Płomieniach",
-					"2": "Kopcący się",
-					"3": "Obity",
+					"1": "W płomieniach",
+					"2": "Dymiący",
+					"3": "Poobijany",
 					"4": "Porysowany",
-					"5": "Nieskazitelny"
+					"5": "Bez skazy"
 				},
 				"thresholds": {
 					"0": "Zniszczony",
 					"1": "Popsuty",
-					"2": "W pełni funkcjonalny"
+					"2": "W pełni sprawny"
 				}
 			},
 			"estimationSettings": {
-				"AddEstimate": "Dodaj szacowanie",
+				"AddEstimate": "Dodaj opis stanu",
 				"addTable": "Dodaj tabelę",
 				"newTable": "Nowa tabela",
-				"default": "Domyślne",
+				"default": "Domyślna",
 				"deleteTable": "Usuń tabelę",
 				"actorTypes": "Typy aktorów",
-				"estimate": "Oszacowanie",
+				"estimate": "Opis stanu",
 				"jsRule": "Zasada w JavaScript",
 				"prioDecrease": "Obniż priorytet",
 				"prioIncrease": "Zwiększ priorytet",
 				"ignoreColor": {
-					"hint": "Ignoruje kolory z tej tabeli i używa kolory z następnej poprawnej tabeli dla Tokenu. Jest to zamierzone dla warunków, które powinny brać pierwszeństwo nad oszacowaniem, ale nadam ma odzwierciedlać schemat kolorów dla oszacowania.",
+					"hint": "Pomija kolory z tej tabeli i stosuje kolory z następnej tabeli pasującej do tokenu. Przydaje się to, gdy stan ma zastąpić opis zdrowia, ale zachować jego kolor.",
 					"name": "Zignoruj kolor"
 				},
-				"title": "Ustawienia Szacowań",
-				"statusEffects": "Efekty statusu"
+				"title": "Ustawienia opisów stanu",
+				"statusEffects": "Efekty stanów"
 			},
 			"keybinds": {
 				"markDead": {
-					"name": "Oznacz jako Martwy",
-					"hint": "Oznacza wszystkie zaznaczone tokeny jako Martwe. Jeżeli wszystkie są martwe, zostaną przywrócone do życia."
+					"name": "Oznacz jako martwe",
+					"hint": "Oznacza wszystkie zaznaczone tokeny jako martwe. Jeśli wszystkie są już oznaczone jako martwe, usuwa to oznaczenie."
 				},
 				"hideEstimates": {
-					"name": "Ukryj Oszacowania przed Graczami",
-					"hint": "Ukryte oszacowania będą pokazywane z symbolem gwiazdki (*) Mistrzowi Gry."
+					"name": "Ukryj opisy stanu przed graczami",
+					"hint": "MG widzi gwiazdkę (*) przy opisach stanu ukrytych przed graczami."
 				},
 				"dontMarkDead": {
-					"name": "Nie oznaczaj jako Martwe",
-					"hint": "Powoduje, że NPC nie są pokazywani jako Martwi, kiedy oszacowanie osiąga wartość 0. Jest to przydatne tylko gdy korzystasz z ustawienia \"{setting}\"."
+					"name": "Nie oznaczaj jako martwe",
+					"hint": "Bohaterowie niezależni nie będą oznaczani jako martwi, gdy ich stan zdrowia spadnie do zera. Ta opcja przydaje się tylko wtedy, gdy korzystasz z ustawienia „{setting}”."
 				}
 			},
 			"combatOnly": {
 				"name": "Pokazuj tylko w trakcie walki",
-				"hint": "Pokazuj oszacowania tylko w trakcie trwania aktywnej walki."
+				"hint": "Wyświetla opisy stanu tylko podczas aktywnej walki."
 			},
 			"showDescription": {
-				"name": "Pokazuj Oszacowania: Użytkownicy",
-				"hint": "Pokazuje szacunki poniższym użytkownikom.",
+				"name": "Kto widzi opisy stanu",
+				"hint": "Wybierz użytkowników, którzy będą widzieć opisy stanu.",
 				"choices": {
 					"all": "Wszyscy",
 					"GM": "Mistrzowie Gry",
 					"Players": "Gracze",
-					"NPC": "NPC",
-					"PC": "PC"
+					"NPC": "Bohaterowie niezależni",
+					"PC": "Postacie graczy"
 				}
 			},
 			"showDescriptionTokenType": {
-				"name": "Pokazuj Szacowania: Tokeny",
-				"hint": "Pokazuje szacowania następującym tokenom."
+				"name": "Tokeny z opisem stanu",
+				"hint": "Wybierz, dla których tokenów mają się wyświetlać opisy stanu."
 			},
 			"deathStateName": {
 				"name": "Nazwa stanu śmierci",
-				"hint": "Pokazywany opis, kiedy token jest martwy.",
+				"hint": "Opis wyświetlany przy tokenie oznaczonym jako martwy.",
 				"default": "Martwy"
 			},
 			"deathMarker": {
 				"name": "Znacznik śmierci",
-				"hint": "Ścieżka do ikony stanu, która oznacza martwy token."
+				"hint": "Ścieżka do ikony stanu oznaczającego śmierć."
 			},
 			"tooltipPosition": {
 				"name": "Pozycja dymku z wysokością",
-				"hint": "Przemieszcza dymek z wysokością, żeby uniknąć konfliktów z Szacunkami, kiedy jest pokazywane na górze tokenu.",
+				"hint": "Przesuwa dymek z wysokością, aby nie zasłaniał opisu stanu nad tokenem.",
 				"options": {
-					"left": "Lewo",
+					"left": "Po lewej",
 					"default": "Domyślnie (bez zmian)",
-					"right": "Prawo"
+					"right": "Po prawej"
 				}
 			},
 			"NPCsJustDie": {
-				"name": "NPC po prostu umierają",
-				"hint": "NPC są pokazywani jako Martwy, kiedy osiągają ich ostatnią wartość punktów życia."
+				"name": "Automatycznie oznaczaj śmierć BN",
+				"hint": "Gdy stan zdrowia bohatera niezależnego spadnie do najniższego poziomu, moduł oznaczy go jako martwego."
 			},
 			"addTemp": {
-				"name": "Dodaj tymczasowe Punkty Życia",
-				"hint": "Wliczaj tymczasowe Punkty Życia, podczas obliczeń jaki opis pokazywać."
+				"name": "Uwzględniaj tymczasowe Punkty Wytrzymałości",
+				"hint": "Przy wyborze opisu stanu uwzględnia tymczasowe Punkty Wytrzymałości."
 			},
 			"breakOnZeroMaxHP": {
-				"name": "Ukryj Szacunki na Tokenach",
-				"hint": "Użyteczne dla obiektów z tokenami.",
+				"name": "Ukryj opisy stanu na tokenach",
+				"hint": "Przydatne w przypadku tokenów reprezentujących obiekty.",
 				"options": {
-					"none": "Nie ukrywaj szacunków",
-					"zero": "z 0 maks PŻ",
-					"one": "z 1 maks PŻ",
-					"zeroOrOne": "z 0 lub 1 maks PŻ"
+					"none": "Nie ukrywaj opisów stanu",
+					"zero": "z limitem 0 PW",
+					"one": "z limitem 1 PW",
+					"zeroOrOne": "z limitem 0 lub 1 PW"
 				}
 			},
 			"menuSettings": {
 				"behaviorSettings": {
-					"name": "Ustawienie zachowań",
-					"plural": "Ustawienia zachowań"
+					"name": "Ustawienie działania",
+					"plural": "Ustawienia działania"
 				},
 				"styleSettings": {
 					"name": "Ustawienie stylu",
@@ -151,29 +152,29 @@
 				},
 				"fontSize": {
 					"name": "Rozmiar czcionki",
-					"hint": "Akceptuje każdą prawidłową wartość dla typu CSS font-size"
+					"hint": "Dopuszczalna jest każda prawidłowa wartość właściwości CSS font-size"
 				},
 				"useColor": {
-					"name": "Używaj koloru",
-					"hint": "Szacunki będą pokazywane w czerni i bieli."
+					"name": "Używaj kolorów",
+					"hint": "Opisy stanu będą wyświetlane w czerni i bieli."
 				},
 				"smoothGradient": {
 					"name": "Płynny gradient",
-					"hint": "Z tym ustawieniem jako wyłączonym, kolor zostanie zmieniony tylko wtedy, kiedy następny opis zostanie osiągnięty, kiedy jest włączony, będzie odzwierciedlać wartości procentowe."
+					"hint": "Po włączeniu tej opcji kolor zmienia się płynnie w zależności od tego, jaki procent zdrowia pozostał postaci. Po jej wyłączeniu kolor zmienia się dopiero wraz z opisem stanu."
 				},
 				"deadColor": {
 					"name": "Kolor martwych tokenów"
 				},
 				"outline": {
-					"name": "Obwódka",
+					"name": "Obrys",
 					"darken": "Przyciemnij",
 					"brighten": "Rozjaśnij"
 				},
 				"position": {
 					"name": "Wysokość",
-					"hint": "Wysokość jest ustawiana względnie do ramki tokenu. Negatywne wartości przesuwają je wyżej; pozytywne niżej.",
+					"hint": "Wysokość względem ramki tokenu. Wartości ujemne przesuwają tekst w górę, a dodatnie w dół.",
 					"top": "Na górze",
-					"middle": "Środek",
+					"middle": "Na środku",
 					"bottom": "Na dole"
 				},
 				"position2": {
@@ -181,8 +182,124 @@
 					"hint": "Pozycja względem ramki tokenu."
 				},
 				"positionAdjustment": {
-					"name": "Ustawienie marginesów"
+					"name": "Korekta marginesu",
+					"hint": "Dostosuj margines tekstu. Wartości dodatnie przesuwają tekst w górę, a ujemne w dół."
+				},
+				"scaleToGridSize": {
+					"name": "Skaluj opisy stanu do rozmiaru siatki",
+					"hint": "Dopasowuje wielkość opisu stanu do rozmiaru pola siatki."
+				},
+				"gridSize": {
+					"name": "Bazowy rozmiar pola siatki",
+					"hint": "Rozmiar pola siatki stanowiący punkt odniesienia przy skalowaniu. Przydaje się, gdy korzystasz z zestawów map o różnych rozmiarach pól."
+				},
+				"scaleToTokenSize": {
+					"name": "Skaluj do rozmiaru tokenu",
+					"hint": "Dopasowuje wielkość opisów stanu do szerokości tokenu."
+				},
+				"scaleToZoom": {
+					"name": "Skaluj opisy stanu wraz z przybliżeniem",
+					"hint": "Dopasowuje wielkość opisu stanu do stopnia przybliżenia widoku."
 				}
+			},
+			"deathState": {
+				"name": "Oznaczanie śmierci na podstawie stanu",
+				"hint1": "Jeśli na token nałożono stan z ikoną wskazaną w ustawieniu „{setting2}”, wyświetla opis określony w ustawieniu „{setting}”.",
+				"hint2": "Jeśli token oznaczono w walce jako pokonany, wyświetla opis określony w ustawieniu „{setting}”."
+			}
+		},
+		"notifications": {
+			"terms": {
+				"shown": {
+					"singular": "włączona",
+					"plural": "włączona"
+				},
+				"hidden": {
+					"singular": "wyłączona",
+					"plural": "wyłączona"
+				}
+			},
+			"toggleEstimate": "{tokenName} – widoczność opisu stanu dla graczy: {term}."
+		},
+		"custom-system-builder": {
+			"FractionHP": {
+				"hint": "Najprawdopodobniej będzie to {dataPath1} lub {dataPath2}."
+			},
+			"tempHP": {
+				"name": "Ścieżka do atrybutu tymczasowych Punktów Wytrzymałości",
+				"hint": "Pozostaw to pole puste, jeśli system nie ma takiego atrybutu lub nie chcesz go uwzględniać przy ocenie stanu."
+			}
+		},
+		"cyberpunk-red-core": {
+			"unorganics": {
+				"4": "Nieuszkodzony",
+				"3": "Sprawny",
+				"2": "Działa wadliwie",
+				"0": "Unieruchomiony"
+			}
+		},
+		"cyphersystem": {
+			"impaired": {
+				"name": "Poziom zdrowia osłabionych postaci graczy",
+				"hint": "Maksymalny poziom zdrowia, jaki można wyświetlić dla postaci gracza na etapie „Osłabiony” na torze śmierci (bieżąca wartość podzielona przez maksymalną, ułamek od 0,0 do 1,0)"
+			},
+			"debilitated": {
+				"name": "Poziom zdrowia wycieńczonych postaci graczy",
+				"hint": "Maksymalny poziom zdrowia, jaki można wyświetlić dla postaci gracza na etapie „Wycieńczony” na torze śmierci (bieżąca wartość podzielona przez maksymalną, ułamek od 0,0 do 1,0)"
+			}
+		},
+		"draw-steel": {
+			"hideObjectHP": {
+				"name": "Ukryj opis stanu obiektów",
+				"hint": "Ukrywa opis stanu na tokenach obiektów."
+			}
+		},
+		"DND5E": {
+			"creatureTypes": "Typy stworzeń",
+			"customCreatureTypes": "Własne typy stworzeń"
+		},
+		"PF1": {
+			"addNonlethal": {
+				"name": "Uwzględniaj obrażenia nieśmiercionośne",
+				"hint": "Przy ocenie stanu zdrowia moduł odejmuje obrażenia nieśmiercionośne od bieżącej liczby Punktów Wytrzymałości."
+			}
+		},
+		"PF2E": {
+			"staminaToHp": {
+				"name": "Uwzględniaj Staminę w ocenie stanu",
+				"hint": "Przy ocenie stanu zdrowia dolicza Punkty Staminy."
+			},
+			"hideHazardHP": {
+				"name": "Ukryj opis stanu zagrożeń",
+				"hint": "Ukrywa opis stanu na tokenach zagrożeń."
+			},
+			"hideVehicleHP": {
+				"name": "Ukryj opis stanu pojazdów",
+				"hint": "Ukrywa opis stanu na tokenach pojazdów."
+			}
+		},
+		"numenera": {
+			"countPools": {
+				"name": "Zliczaj puste pule",
+				"hint": "Liczy puste pule zamiast sumować ich wartości. Opis stanu zmienia się tylko po wyczerpaniu lub uzupełnieniu puli."
+			}
+		},
+		"starfinder": {
+			"addStamina": {
+				"name": "Uwzględniaj Staminę",
+				"hint": "Przy obliczaniu stanu zdrowia dolicza Staminę do PW."
+			}
+		},
+		"worldbuilding": {
+			"simpleRule": {
+				"name": "Reguła oceny stanu zdrowia",
+				"hint": "Formuła w JavaScripcie określająca, jaka część zdrowia pozostała tokenowi. Zmieniaj ją ostrożnie. Domyślna formuła zakłada, że obrażenia zmniejszają wartość w polu zdrowia, np. z 10/10 do 0/10."
+			}
+		},
+		"swade": {
+			"defaultWildCardMaxWounds": {
+				"name": "Domyślny limit ran Figury",
+				"hint": "Określa domyślną maksymalną liczbę ran bohatera niezależnego będącego Figurą. Moduł wykorzystuje ją do oceny jego stanu."
 			}
 		}
 	}
