@@ -180,7 +180,7 @@ module.exports = {
 		PIXI: false,
 	},
 
-	ignorePatterns: ["dist/**", "foundry/**", "src/lib/**"],
+	ignorePatterns: ["gulpfile.mjs", "dist/**", "foundry/**", "src/lib/**"],
 
 	overrides: [
 		{
