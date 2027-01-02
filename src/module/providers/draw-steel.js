@@ -24,7 +24,7 @@ export default class drawsteelEstimationProvider extends EstimationProvider {
 				{ value: 99, label: _loc("healthEstimate.core.estimates.states.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.states.5") },
 			],
-			actorTypes: ["npc", "retainer"]
+			actorTypes: ["npc", "retainer"],
 		},
 		{
 			name: "Objects",
@@ -36,13 +36,13 @@ export default class drawsteelEstimationProvider extends EstimationProvider {
 				{ value: 80, label: _loc("healthEstimate.core.estimates.vehicles.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.vehicles.5") },
 			],
-			actorTypes: ["object"]
+			actorTypes: ["object"],
 		},
 		{
 			name: "Unconscious",
 			ignoreColor: true,
 			estimates: [{ value: 100, label: _loc("EFFECT.StatusUnconscious") }],
-			statusEffects: ["sleep"]
+			statusEffects: ["sleep"],
 		},
 	];
 
@@ -52,8 +52,8 @@ export default class drawsteelEstimationProvider extends EstimationProvider {
 			validationError: "must be a value in CONFIG.DRAW_STEEL.monsters.keywords",
 		}), {
 			label: "DRAW_STEEL.Actor.npc.FIELDS.monster.keywords.label",
-			stacked: true
-		})
+			stacked: true,
+		}),
 	};
 
 	filteredTypes = ["party"];
@@ -72,7 +72,7 @@ export default class drawsteelEstimationProvider extends EstimationProvider {
 			"draw-steel.hideObjectHP": {
 				type: Boolean,
 				default: true,
-			}
+			},
 		};
 	}
 

@@ -27,17 +27,17 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 		},
 		position: {
 			width: 780,
-			height: 680
+			height: 680,
 		},
 		form: {
-			handler: HealthEstimateEstimationSettings.#onSubmit
+			handler: HealthEstimateEstimationSettings.#onSubmit,
 		},
 		window: {
 			icon: "fas fa-scale-balanced",
 			contentClasses: ["standard-form", "healthEstimate", "estimationSettings"],
 			title: "healthEstimate.core.estimationSettings.title",
-			resizable: true
-		}
+			resizable: true,
+		},
 	};
 
 	static PARTS = {
@@ -61,7 +61,7 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 		...this.estimations.reduce((types, _, index) => {
 			types[index] = "basics";
 			return types;
-		}, {})
+		}, {}),
 	};
 
 	#prepareTabs() {
@@ -73,7 +73,7 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 				label: index === 0 ? _loc("healthEstimate.core.estimationSettings.default") : tabData.name,
 				active,
 				cssClass: active ? "active" : "",
-				data: tabData
+				data: tabData,
 			};
 			return tabs;
 		}, {});
@@ -111,8 +111,8 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 			labelCell.append(
 				createTextInput({
 					name: `${index}.estimates.${i}.label`,
-					value: estimate.label
-				})
+					value: estimate.label,
+				}),
 			);
 			const valueCell = document.createElement("td");
 			valueCell.append(
@@ -120,8 +120,8 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 					name: `${index}.estimates.${i}.value`,
 					value: estimate.value,
 					min: 0,
-					max: 100
-				})
+					max: 100,
+				}),
 			);
 
 			const deleteTD = document.createElement("td");
@@ -151,7 +151,7 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 		div.append(
 			createInput(fields.name, inputConfig),
 			estimatesTable,
-			...["actorTypes", ...extraKeys, "statusEffects", "ignoreColor"].map((id) => createInput(fields[id], inputConfig))
+			...["actorTypes", ...extraKeys, "statusEffects", "ignoreColor"].map((id) => createInput(fields[id], inputConfig)),
 		);
 		if (index !== 0) {
 			const isLast = index === this.estimations.length - 1;
@@ -230,7 +230,6 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 		for (const element of this.element.querySelectorAll(".estimation-types input")) {
 			element.addEventListener("change", async (event) => {
 				event.preventDefault();
-				// eslint-disable-next-line no-unused-vars
 				const [table, _, estimateIndex, rule] = event.target?.name.split(".") ?? [];
 				this.estimations[table].estimates[estimateIndex][rule] = event.target?.value;
 			});

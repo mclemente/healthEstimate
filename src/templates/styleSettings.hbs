@@ -36,11 +36,11 @@
 	</div>
 	<div class="form-group">
 		{{#with smoothGradient}}
-			<label>{{localize name}}</label>
-			<div class="form-fields">
-				<input type="checkbox" name="smoothGradient" id="smoothGradient" {{checked value}} />
-			</div>
-			<p class="hint">{{localize hint}}</p>
+		<label>{{localize name}}</label>
+		<div class="form-fields">
+			<input type="checkbox" name="smoothGradient" id="smoothGradient" {{checked value}} />
+		</div>
+		<p class="hint">{{localize hint}}</p>
 		{{/with}}
 	</div>
 	<div class="form-group gradient">
@@ -50,16 +50,16 @@
 		</span>
 		<span class="gradient-settings">
 			{{#with mode}}
-				<select name="mode" id="mode">
-					{{selectOptions select selected=selected valueAttr="key" labelAttr="value"}}
-				</select>
+			<select name="mode" id="mode">
+				{{selectOptions select selected=selected valueAttr="key" labelAttr="value"}}
+			</select>
 			{{/with}}
 		</span>
 	</div>
 	<div class="form-group">
 		{{#with deadColor}}
-			<label>{{localize name}}</label>
-			<color-picker name="deadColor" value="{{value}}"></color-picker>
+		<label>{{localize name}}</label>
+		<color-picker name="deadColor" value="{{value}}"></color-picker>
 		{{/with}}
 	</div>
 	<div class="form-group">
@@ -81,38 +81,38 @@
 	</div>
 	<div class="form-group">
 		{{#with fontFamily}}
-			<label>{{name}}</label>
-			<select name="fontFamily" id="fontFamily">
-				{{selectOptions select selected=selected valueAttr="key" labelAttr="value"}}
-			</select>
+		<label>{{name}}</label>
+		<select name="fontFamily" id="fontFamily">
+			{{selectOptions select selected=selected valueAttr="key" labelAttr="value"}}
+		</select>
 		{{/with}}
 	</div>
 	<div class="form-group">
 		{{#with fontSize}}
-			<label>{{localize name}}</label>
-			<div class="form-fields">
-				{{rangePicker name="fontSize" value=value min="1" max="72" step="1"}}
-			</div>
+		<label>{{localize name}}</label>
+		<div class="form-fields">
+			{{rangePicker name="fontSize" value=value min="1" max="72" step="1"}}
+		</div>
 		{{/with}}
 	</div>
 	<div class="form-group">
 		{{#with position2}}
-			<label>{{localize name}}</label>
-			<div class="form-fields">
-				<select name="position2" id="position2">
-					{{selectOptions select selected=selected valueAttr="key" labelAttr="value"}}
-				</select>
-			</div>
-			<p class="hint">{{localize hint}}</p>
+		<label>{{localize name}}</label>
+		<div class="form-fields">
+			<select name="position2" id="position2">
+				{{selectOptions select selected=selected valueAttr="key" labelAttr="value"}}
+			</select>
+		</div>
+		<p class="hint">{{localize hint}}</p>
 		{{/with}}
 	</div>
 	<div class="form-group">
 		{{#with position}}
-			<label>{{localize name}}</label>
-			<div class="form-fields">
-				{{rangePicker name="position" value=value min="-100" max="100" step="1"}}
-			</div>
-			<p class="hint">{{localize hint}}</p>
+		<label>{{localize name}}</label>
+		<div class="form-fields">
+			{{rangePicker name="position" value=value min="-100" max="100" step="1"}}
+		</div>
+		<p class="hint">{{localize hint}}</p>
 		{{/with}}
 	</div>
 

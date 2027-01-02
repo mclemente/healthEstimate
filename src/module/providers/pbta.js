@@ -13,7 +13,7 @@ export default class pbtaEstimationProvider extends EstimationProvider {
 		return {
 			"core.custom.FractionHP": {
 				type: String,
-				default: ""
+				default: "",
 			},
 		};
 	}

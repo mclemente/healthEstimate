@@ -25,14 +25,14 @@ export default class swadeEstimationProvider extends EstimationProvider {
 				{ value: 80, label: _loc("healthEstimate.core.estimates.vehicles.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.vehicles.5") },
 			],
-			actorTypes: ["vehicle"]
+			actorTypes: ["vehicle"],
 		},
 	];
 
 	extraEstimationFields = {
 		swid: new SetField(new StringField(), {
 			label: "SWADE.SWID.Long",
-			stacked: true
+			stacked: true,
 		}),
 	};
 

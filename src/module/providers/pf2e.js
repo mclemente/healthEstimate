@@ -19,7 +19,7 @@ export default class pf2eEstimationProvider extends EstimationProvider {
 				{ value: 80, label: _loc("healthEstimate.core.estimates.vehicles.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.vehicles.5") },
 			],
-			actorTypes: ["vehicle", "hazard"]
+			actorTypes: ["vehicle", "hazard"],
 		},
 	];
 
@@ -27,12 +27,12 @@ export default class pf2eEstimationProvider extends EstimationProvider {
 		creatureTraits: new SetField(new StringField({
 			choices: Object.fromEntries(
 				Object.entries(CONFIG.PF2E.creatureTraits)
-					.map(([key, label]) => [key, _loc(label)])
+					.map(([key, label]) => [key, _loc(label)]),
 			),
 			validationError: "must be a value in CONFIG.PF2E.creatureTraits",
 		}), {
 			label: "PF2E.SETTINGS.Homebrew.CreatureTraits.Name",
-			stacked: true
+			stacked: true,
 		}),
 	};
 
@@ -41,7 +41,7 @@ export default class pf2eEstimationProvider extends EstimationProvider {
 	fraction(token) {
 		const data = foundry.utils.deepClone(token.actor.system.attributes);
 		const hp = data.hp;
-		if (token.actor.type === "familiar" && token.actor.system?.master) {
+		if (token.actor.type === "familiar" && !!token.actor.system?.master) {
 			const master = token.actor.system.master;
 			hp.max = token.actor.hitPoints.max ?? 5 * game.actors.get(master.id).system.details.level.value;
 		}
@@ -77,7 +77,7 @@ export default class pf2eEstimationProvider extends EstimationProvider {
 			"PF2E.hideVehicleHP": {
 				type: Boolean,
 				default: false,
-			}
+			},
 		};
 	}
 

@@ -19,25 +19,25 @@ export default class D35EEstimationProvider extends EstimationProvider {
 				{ value: 80, label: _loc("healthEstimate.core.estimates.vehicles.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.vehicles.5") },
 			],
-			actorTypes: ["object"]
+			actorTypes: ["object"],
 		},
 		{
 			name: _loc("D35E.Disabled"),
 			ignoreColor: true,
 			estimates: [{ value: 100, label: _loc("D35E.Disabled") }],
-			statusEffects: ["disabled"]
+			statusEffects: ["disabled"],
 		},
 		{
 			name: _loc("D35E.Staggered"),
 			ignoreColor: true,
 			estimates: [{ value: 100, label: _loc("D35E.Staggered") }],
-			statusEffects: ["staggered"]
+			statusEffects: ["staggered"],
 		},
 		{
 			name: _loc("D35E.Unconscious"),
 			ignoreColor: true,
 			estimates: [{ value: 100, label: _loc("D35E.Unconscious") }],
-			statusEffects: ["unconscious"]
+			statusEffects: ["unconscious"],
 		},
 	];
 
@@ -47,11 +47,11 @@ export default class D35EEstimationProvider extends EstimationProvider {
 			validationError: "must be a value in CONFIG.D35E.creatureTypes",
 		}), {
 			label: "healthEstimate.DND5E.creatureTypes",
-			stacked: true
+			stacked: true,
 		}),
 		customCreatureTypes: new SetField(new StringField(), {
 			label: "healthEstimate.DND5E.customCreatureTypes",
-			stacked: true
+			stacked: true,
 		}),
 	};
 

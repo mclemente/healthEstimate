@@ -17,7 +17,7 @@ export default class t2k4eEstimationProvider extends EstimationProvider {
 				{ value: 80, label: _loc("healthEstimate.core.estimates.vehicles.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.vehicles.5") },
 			],
-			actorTypes: ["vehicle"]
+			actorTypes: ["vehicle"],
 		},
 	];
 

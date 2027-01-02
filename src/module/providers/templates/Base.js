@@ -26,8 +26,8 @@ export default class EstimationProvider {
 
 	/**
 	 * Configuration for the Death Marker setting.
-	 * @param {Boolean} config	Sets if the setting will be visible in the module's settings
-	 * @param {Boolean} default	Sets the setting's default value
+	 * @param {Boolean} config	Sets if the setting will be visible in the module's settings.
+	 * @param {Boolean} default	Sets the setting's default value.
 	 * @type {Object}
 	 */
 	deathMarker = {
@@ -79,13 +79,13 @@ export default class EstimationProvider {
 	organicTypes = ["character", "pc", "monster", "mook", "npc", "familiar", "traveller", "animal"]; // There must be a better way
 
 	/**
-	 * Sets if the setting will be visible in the module's settings
+	 * Sets if the setting will be visible in the module's settings.
 	 * @type {Boolean}
 	 */
 	vehicleConfig = false;
 
 	/**
-	 * List with actor types that are considered vehicles (e.g. spacecraft, drone, etc)
+	 * List with actor types that are considered vehicles (e.g. Spacecraft, drone, etc).
 	 * @type {string[]}
 	 */
 	vehicleTypes = ["vehicle"];
@@ -113,9 +113,9 @@ export default class EstimationProvider {
 	 *
 	 * Names and Hints are unnecessary if they are set as "systemname.setting.name" and "systemname.setting.hint".
 	 *
-	 * Scope is unnecessary if "world"
+	 * Scope is unnecessary if "world".
 	 *
-	 * Config is unnecessary if true
+	 * Config is unnecessary if true.
 	 * @returns {{string: {SettingConfig}}}
 	 */
 	get settings() {
@@ -199,21 +199,20 @@ export default class EstimationProvider {
 			if (hpPath === "") {
 				throw new Error(
 					`The HP is undefined, try using the ${_loc(
-						"healthEstimate.core.custom.FractionHP.name"
-					)} setting.`
+						"healthEstimate.core.custom.FractionHP.name",
+					)} setting.`,
 				);
 			} else {
 				throw new Error(
 					`The ${_loc(
-						"healthEstimate.core.custom.FractionHP.name"
-					)} setting ("${hpPath}") is wrong.`
+						"healthEstimate.core.custom.FractionHP.name",
+					)} setting ("${hpPath}") is wrong.`,
 				);
 			}
 		} else if (hp.max === undefined) {
 			throw new Error(
-				`Token ${token.name}'s HP has no maximum value and the etimation can't be calculated without it.`
+				`Token ${token.name}'s HP has no maximum value and the etimation can't be calculated without it.`,
 			);
 		}
 	}
 }
-

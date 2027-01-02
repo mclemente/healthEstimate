@@ -10,7 +10,7 @@ export default class crucibleEstimationProvider extends EstimationProvider {
 			name: _loc("ACTIVE_EFFECT.STATUSES.Broken"),
 			ignoreColor: true,
 			estimates: [{ value: 100, label: _loc("ACTIVE_EFFECT.STATUSES.Broken") }],
-			statusEffects: ["broken"]
+			statusEffects: ["broken"],
 		},
 		{
 			// Overrides the label (but not the color) whenever the Actor has gone Insane, since Madness
@@ -18,8 +18,8 @@ export default class crucibleEstimationProvider extends EstimationProvider {
 			name: _loc("ACTIVE_EFFECT.STATUSES.Insane"),
 			ignoreColor: true,
 			estimates: [{ value: 100, label: _loc("ACTIVE_EFFECT.STATUSES.Insane") }],
-			statusEffects: ["insane"]
-		}
+			statusEffects: ["insane"],
+		},
 	];
 
 	filteredTypes = ["group"];
@@ -34,7 +34,7 @@ export default class crucibleEstimationProvider extends EstimationProvider {
 	/**
 	 * Combines Health and Wounds into a single smooth fraction. Health depletes first, then further damage
 	 * is tracked as Wounds filling up towards Health.max + Wounds.max, at which point the Actor dies.
-	 * Actors that don't track reserve resources (e.g. most Adversaries) just use plain Health.
+	 * Actors that don't track reserve resources (e.g. Most Adversaries) just use plain Health.
 	 */
 	fraction(token) {
 		const { resources, usesReserveResources } = token.actor.system;

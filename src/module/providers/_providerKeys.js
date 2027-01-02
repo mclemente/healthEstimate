@@ -1,6 +1,6 @@
 import * as providers from "./_module.js";
 
-/** Providers whose systems use "-" in their names */
+/** Providers whose systems use "-" in their names. */
 export const providerKeys = {
 	"age-system": providers.ageSystemEstimationProvider,
 	"band-of-blades": providers.bandOfBladesEstimationProvider,

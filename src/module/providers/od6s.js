@@ -13,7 +13,7 @@ export default class od6sEstimationProvider extends EstimationProvider {
 				{ value: 80, label: _loc("healthEstimate.core.estimates.vehicles.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.vehicles.5") },
 			],
-			actorTypes: ["vehicle", "starship"]
+			actorTypes: ["vehicle", "starship"],
 		},
 	];
 

@@ -19,7 +19,7 @@ export default class dnd5eEstimationProvider extends EstimationProvider {
 				{ value: 80, label: _loc("healthEstimate.core.estimates.vehicles.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.vehicles.5") },
 			],
-			actorTypes: ["vehicle"]
+			actorTypes: ["vehicle"],
 		},
 	];
 
@@ -31,11 +31,11 @@ export default class dnd5eEstimationProvider extends EstimationProvider {
 			validationError: "must be a value in CONFIG.DND5E.creatureTypes",
 		}), {
 			label: "healthEstimate.DND5E.creatureTypes",
-			stacked: true
+			stacked: true,
 		}),
 		customCreatureTypes: new SetField(new StringField(), {
 			label: "healthEstimate.DND5E.customCreatureTypes",
-			stacked: true
+			stacked: true,
 		}),
 	};
 
@@ -46,7 +46,7 @@ export default class dnd5eEstimationProvider extends EstimationProvider {
 	fraction(token) {
 		const hp = token.actor.system.attributes.hp;
 		if (token.actor.type === "character" && game.settings.get("healthEstimate", "core.addTemp")) {
-			return Math.min(hp.pct/100, 1);
+			return Math.min(hp.pct / 100, 1);
 		}
 		return Math.min(hp.value / hp.effectiveMax, 1);
 	}

@@ -11,7 +11,7 @@ export default class weirdwizardEstimationProvider extends EstimationProvider {
 				{ value: 50, label: _loc("WW.Health.Estimation.50") },
 				{ value: 75, label: _loc("WW.Health.Estimation.25") },
 				{ value: 99.99, label: _loc("WW.Health.Estimation.1") },
-				{ value: 100, label: _loc("WW.Health.Estimation.0") }
+				{ value: 100, label: _loc("WW.Health.Estimation.0") },
 			],
 		},
 	];

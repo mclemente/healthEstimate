@@ -63,16 +63,16 @@ export class HealthEstimateSettingsV2 extends HandlebarsApplicationMixin(Applica
 	}
 
 	/**
-	 * Executes on form submission
-	 * @param {Event} event - the form submission event
-	 * @param {Object} formData - the form data
+	 * Executes on form submission.
+	 * @param {Event} event - The form submission event.
+	 * @param {Object} formData - The form data.
 	 */
 	static async #onSubmit(event, form, formData) {
 		const settings = foundry.utils.expandObject(formData.object);
 		await Promise.all(Object.entries(settings).map(([key, value]) => game.settings.set("healthEstimate", `core.${key}`, value)));
 	}
 
-	async close(options={}) {
+	async close(options = {}) {
 		if (options.submitted) User.queryMany(game.users, "health-estimate-refreshTokens");
 		await super.close(options);
 	}

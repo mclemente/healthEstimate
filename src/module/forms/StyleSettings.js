@@ -16,7 +16,7 @@ export default class HealthEstimateStyleSettings extends HealthEstimateSettingsV
 		window: {
 			icon: "fas fa-palette",
 			title: "healthEstimate.core.menuSettings.styleSettings.plural",
-			resizable: true
+			resizable: true,
 		},
 	};
 
@@ -50,7 +50,7 @@ export default class HealthEstimateStyleSettings extends HealthEstimateSettingsV
 	_onRender(context, options) {
 		const gradientPositions = game.settings.get("healthEstimate", "core.menuSettings.gradient");
 		const mode = this.element.querySelector("#mode");
-		const useColorCheckbox = this.element.querySelector('input[name="useColor"]');
+		const useColorCheckbox = this.element.querySelector("input[name=\"useColor\"]");
 
 		this.fontFamily = this.element.querySelector("#fontFamily");
 		this.useColor = game.settings.get("healthEstimate", "core.menuSettings.useColor");
@@ -65,7 +65,7 @@ export default class HealthEstimateStyleSettings extends HealthEstimateSettingsV
 		this.smoothGradient = this.element.querySelector("#smoothGradient");
 		this.gradEx = this.element.querySelector("#gradientExampleHE");
 
-		const gradientForm = this.element.querySelector('div[class="form-group gradient"]');
+		const gradientForm = this.element.querySelector("div[class=\"form-group gradient\"]");
 
 		this.hideForm(this.smoothGradient.closest(".form-group"), this.useColor);
 		this.hideForm(gradientForm, this.useColor);
@@ -74,13 +74,13 @@ export default class HealthEstimateStyleSettings extends HealthEstimateSettingsV
 		this.hideForm(this.outlineMode.closest(".form-group"), this.useColor);
 		this.hideForm(this.element.querySelector("#healthEstimateSample").closest(".form-group"), this.useColor);
 
-		const scaleToGridSize = this.element.querySelector('input[name="scaleToGridSize"]');
-		const gridSize = this.element.querySelector('input[name="gridSize"]');
+		const scaleToGridSize = this.element.querySelector("input[name=\"scaleToGridSize\"]");
+		const gridSize = this.element.querySelector("input[name=\"gridSize\"]");
 		this.hideForm(gridSize.closest(".form-group"), scaleToGridSize.checked);
 
 		this.gp = new Grapick({
 			el: "#gradientControlsHE",
-			colorEl: '<input id="colorpicker"/>',
+			colorEl: "<input id=\"colorpicker\"/>",
 		});
 		this.gp.setColorPicker((handler) => {
 			const el = handler.getEl().querySelector("#colorpicker");

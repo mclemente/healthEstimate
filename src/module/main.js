@@ -52,11 +52,10 @@ Hooks.once("i18nInit", function () {
 	const tab = {
 		id: "healthEstimate",
 		label: _loc("healthEstimate.core.estimates.plural"),
-		icon: "fas fa-scale-balanced"
+		icon: "fas fa-scale-balanced",
 	};
 	foundry.applications.sheets.TokenConfig.TABS.sheet.tabs.push(tab);
 	foundry.applications.sheets.PrototypeTokenConfig.TABS.sheet.tabs.push(tab);
 });
 
 Hooks.once("setup", () => new HealthEstimate());
-

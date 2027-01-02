@@ -39,11 +39,11 @@ export class HealthEstimate {
 		// Rendering
 		Hooks.on(
 			"renderPrototypeTokenConfig",
-			(_app, form, data, options) => HealthEstimate.renderTokenConfigHandler(form, data, options, "source")
+			(_app, form, data, options) => HealthEstimate.renderTokenConfigHandler(form, data, options, "source"),
 		);
 		Hooks.on(
 			"renderTokenConfig",
-			(_app, form, data, options) => HealthEstimate.renderTokenConfigHandler(form, data, options)
+			(_app, form, data, options) => HealthEstimate.renderTokenConfigHandler(form, data, options),
 		);
 	}
 
@@ -155,7 +155,7 @@ export class HealthEstimate {
 		} catch(err) {
 			console.error(
 				`Health Estimate | Error on function _handleOverlay(). Token Name: "${token.name}". ID: "${token.id}". Type: "${token.document.actor.type}".`,
-				err
+				err,
 			);
 		}
 	}
@@ -305,7 +305,7 @@ export class HealthEstimate {
 
 	/**
 	 * Returns an array of estimates related to the token.
-	 * deepClone is used here because changes will reflect locally on the estimations setting (see {@link getEstimation})
+	 * DeepClone is used here because changes will reflect locally on the estimations setting (see {@link getEstimation}).
 	 * @param {TokenDocument} token
 	 */
 	getTokenEstimate(token) {
@@ -324,7 +324,7 @@ export class HealthEstimate {
 		}
 		return {
 			estimates: estimates ?? foundry.utils.deepClone(this.estimations[0].estimates),
-			special
+			special,
 		};
 	}
 
@@ -365,7 +365,7 @@ export class HealthEstimate {
 		} catch(err) {
 			console.error(
 				`Health Estimate | Error on getEstimation(). Token Name: "${token.name}". Type: "${token.document.actor.type}".`,
-				err
+				err,
 			);
 			return { desc, color, stroke };
 		}
@@ -417,7 +417,7 @@ export class HealthEstimate {
 		} catch(err) {
 			console.error(
 				`Health Estimate | Error on getStage(). Token Name: "${token.name}". Type: "${token.document.actor.type}".`,
-				err
+				err,
 			);
 		}
 	}
@@ -432,7 +432,7 @@ export class HealthEstimate {
 	hideEstimate(token) {
 		return Boolean(
 			token.document.getFlag("healthEstimate", "hideHealthEstimate")
-			|| token.actor.getFlag("healthEstimate", "hideHealthEstimate")
+			|| token.actor.getFlag("healthEstimate", "hideHealthEstimate"),
 		);
 	}
 
@@ -440,7 +440,7 @@ export class HealthEstimate {
 	 * Returns if a token is dead.
 	 * A token is dead if:
 	 * (a) is a NPC at 0 HP and the NPCsJustDie setting is enabled
-	 * (b) has been set as dead in combat (e.g. it has the skull icon, icon may vary from system to system) and the showDead setting is enabled
+	 * (b) has been set as dead in combat (e.g. It has the skull icon, icon may vary from system to system) and the showDead setting is enabled
 	 * (c) has the healthEstimate.dead flag, which is set by a macro.
 	 * @param {Token} token
 	 * @param {Integer} stage
@@ -466,7 +466,7 @@ export class HealthEstimate {
 	 */
 	showCondition(hovered) {
 		const combatRunning = [...game.combats].some(
-			(combat) => combat.started && (combat._source.scene === canvas.scene._id || combat._source.scene === null)
+			(combat) => combat.started && (combat._source.scene === canvas.scene._id || combat._source.scene === null),
 		);
 		const combatTrigger = this.combatOnly && combatRunning;
 		return (
@@ -521,7 +521,7 @@ export class HealthEstimate {
 	}
 
 	/**
-	 * HP storing code for canvas load or token created
+	 * HP storing code for canvas load or token created.
 	 */
 	static onCanvasReady() {
 		this._cache = {};
@@ -609,9 +609,9 @@ export class HealthEstimate {
 			hasPlayerOwner: data[docPath].hasPlayerOwner,
 			hideHealthEstimate: tokenFlags?.hideHealthEstimate ? "checked" : "",
 			dontMarkDead: tokenFlags?.dontMarkDead ? "checked" : "",
-			dontMarkDeadHint: _loc("healthEstimate.core.keybinds.dontMarkDead.hint", { setting: _loc("healthEstimate.core.NPCsJustDie.name") })
+			dontMarkDeadHint: _loc("healthEstimate.core.keybinds.dontMarkDead.hint", { setting: _loc("healthEstimate.core.NPCsJustDie.name") }),
 		};
-		const tab = await foundry.applications.handlebars.renderTemplate("modules/healthEstimate/templates/token-config.html", tabData);
+		const tab = await foundry.applications.handlebars.renderTemplate("modules/healthEstimate/templates/token-config.hbs", tabData);
 		const lastTab = [...form.querySelectorAll(".tab")].pop();
 		lastTab.insertAdjacentHTML("afterend", tab);
 	}

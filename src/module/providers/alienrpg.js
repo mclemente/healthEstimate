@@ -15,7 +15,7 @@ export default class alienrpgEstimationProvider extends EstimationProvider {
 				{ value: 80, label: _loc("healthEstimate.core.estimates.vehicles.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.vehicles.5") },
 			],
-			actorTypes: ["vehicle", "spacecraft"]
+			actorTypes: ["vehicle", "spacecraft"],
 		},
 	];
 

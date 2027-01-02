@@ -23,7 +23,7 @@ export default class cyberpunkRedCoreEstimationProvider extends EstimationProvid
 				{ value: 99, label: _loc("healthEstimate.cyberpunk-red-core.unorganics.3") },
 				{ value: 100, label: _loc("healthEstimate.cyberpunk-red-core.unorganics.4") },
 			],
-			actorTypes: ["blackIce", "demon"]
+			actorTypes: ["blackIce", "demon"],
 		},
 	];
 

@@ -8,13 +8,13 @@ export default class daggerheartEstimationProvider extends EstimationProvider {
 		{
 			name: _loc("DAGGERHEART.CONFIG.Condition.unconscious.name"),
 			estimates: [{ value: 100, label: _loc("EFFECT.StatusUnconscious") }],
-			statusEffect: ["unconscious"]
+			statusEffect: ["unconscious"],
 		},
 		{
 			name: _loc("DAGGERHEART.CONFIG.Condition.dead.name"),
 			ignoreColor: true,
 			estimates: [{ value: 100, label: "Dead" }],
-			statusEffect: ["unconscious", "defeated", "dead"]
+			statusEffect: ["unconscious", "defeated", "dead"],
 		},
 		{
 			name: _loc("TYPES.Actor.companion"),
@@ -25,7 +25,7 @@ export default class daggerheartEstimationProvider extends EstimationProvider {
 				{ value: 99, label: "Winded" },
 				{ value: 100, label: "Energetic" },
 			],
-			actorTypes: ["companion"]
+			actorTypes: ["companion"],
 		},
 	];
 
@@ -35,8 +35,8 @@ export default class daggerheartEstimationProvider extends EstimationProvider {
 
 	fraction(token) {
 		let resource = token.actor.type === "adversary" || token.actor.type === "character"
-			? token.actor.system.resources.hitPoints  // health for adversary and player
-			: token.actor.system.resources.stress;    // stress for companion
+			? token.actor.system.resources.hitPoints // health for adversary and player
+			: token.actor.system.resources.stress; // stress for companion
 
 		return resource.isReversed
 			? (resource.max - resource.value) / resource.max

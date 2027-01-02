@@ -23,8 +23,8 @@ export default class CustomSystemBuilderEstimationProvider extends EstimationPro
 		return {
 			"core.custom.FractionHP": {
 				hint: _loc("healthEstimate.custom-system-builder.FractionHP.hint", {
-					dataPath1: '"actor.system.attributeBar.hp"',
-					dataPath2: '"actor.system.attributeBar.health"',
+					dataPath1: "\"actor.system.attributeBar.hp\"",
+					dataPath2: "\"actor.system.attributeBar.health\"",
 				}),
 				type: String,
 				default: "",

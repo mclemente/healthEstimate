@@ -14,7 +14,7 @@ export default class sfrpgEstimationProvider extends EstimationProvider {
 				{ value: 50, label: _loc("healthEstimate.core.estimates.thresholds.1") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.thresholds.2") },
 			],
-			actorTypes: ["vehicle"]
+			actorTypes: ["vehicle"],
 		},
 		{
 			name: "Starships & Drones",
@@ -26,7 +26,7 @@ export default class sfrpgEstimationProvider extends EstimationProvider {
 				{ value: 80, label: _loc("healthEstimate.core.estimates.vehicles.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.vehicles.5") },
 			],
-			actorTypes: ["starship", "drone"]
+			actorTypes: ["starship", "drone"],
 		},
 	];
 

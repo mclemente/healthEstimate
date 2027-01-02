@@ -2,7 +2,7 @@ import * as forms from "./forms/_module.js";
 import { addMenuSetting, addSetting, repositionTooltip } from "./utils.js";
 
 const {
-	ArrayField, BooleanField, NumberField, SchemaField, SetField, StringField
+	ArrayField, BooleanField, NumberField, SchemaField, SetField, StringField,
 } = foundry.data.fields;
 
 export const registerSettings = function () {
@@ -58,17 +58,17 @@ export const registerSettings = function () {
 		ignoreColor: new BooleanField({
 			label: "healthEstimate.core.estimationSettings.ignoreColor.name",
 			hint: "healthEstimate.core.estimationSettings.ignoreColor.hint",
-			localize: true
+			localize: true,
 		}),
 		estimates: new ArrayField(
 			new SchemaField({
 				value: new NumberField({ required: true, min: 0, max: 100, nullable: false }),
-				label: new StringField({ required: true })
-			})
+				label: new StringField({ required: true }),
+			}),
 		),
 		actorTypes: new SetField(new StringField({
 			choices: Object.fromEntries(CONFIG.Actor.documentClass.TYPES
-				.filter((t) => t !== "base" && !provider.filteredTypes.includes(t))
+				.filter((t) => (t !== "base") && !provider.filteredTypes.includes(t))
 				.map((t) => {
 					let label = CONFIG.Actor.typeLabels[t];
 					label = label && game.i18n.has(label) ? _loc(label) : t;
@@ -77,7 +77,7 @@ export const registerSettings = function () {
 			validationError: "must be a value in Actor.TYPES",
 		}), {
 			label: "healthEstimate.core.estimationSettings.actorTypes",
-			stacked: true
+			stacked: true,
 		}),
 		statusEffects: new SetField(new StringField({
 			choices: Object.fromEntries(
@@ -90,8 +90,8 @@ export const registerSettings = function () {
 			validationError: "must be a value in CONFIG.statusEffects",
 		}), {
 			label: "healthEstimate.core.estimationSettings.statusEffects",
-			stacked: true
-		})
+			stacked: true,
+		}),
 	};
 	if (provider.extraEstimationFields) {
 		Object.assign(estimationFields, provider.extraEstimationFields);
@@ -101,8 +101,8 @@ export const registerSettings = function () {
 			new SchemaField(estimationFields),
 			{
 				empty: false,
-				initial: provider.estimations
-			}
+				initial: provider.estimations,
+			},
 		),
 		onChange: (value) => {
 			game.healthEstimate.estimations = value;
@@ -137,11 +137,11 @@ export const registerSettings = function () {
 				none: "healthEstimate.core.breakOnZeroMaxHP.options.none",
 				zero: "healthEstimate.core.breakOnZeroMaxHP.options.zero",
 				one: "healthEstimate.core.breakOnZeroMaxHP.options.one",
-				zeroOrOne: "healthEstimate.core.breakOnZeroMaxHP.options.zeroOrOne"
-			}}),
+				zeroOrOne: "healthEstimate.core.breakOnZeroMaxHP.options.zeroOrOne",
+			} }),
 		onChange: (value) => {
 			game.healthEstimate.settings.breakOnZeroMaxHP = value;
-		}
+		},
 	});
 	addSetting("core.hideVehicleHP", {
 		name: "healthEstimate.PF2E.hideVehicleHP.name",

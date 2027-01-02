@@ -17,19 +17,19 @@ export default class pf1EstimationProvider extends EstimationProvider {
 				{ value: 80, label: _loc("healthEstimate.core.estimates.vehicles.4") },
 				{ value: 100, label: _loc("healthEstimate.core.estimates.vehicles.5") },
 			],
-			actorTypes: ["vehicle"]
+			actorTypes: ["vehicle"],
 		},
 		{
 			name: _loc("PF1.Condition.staggered"),
 			ignoreColor: true,
 			estimates: [{ value: 100, label: _loc("PF1.Condition.staggered") }],
-			statusEffects: ["staggered"]
+			statusEffects: ["staggered"],
 		},
 		{
 			name: _loc("PF1.Condition.dying"),
 			ignoreColor: true,
 			estimates: [{ value: 100, label: _loc("PF1.Condition.dying") }],
-			statusEffects: ["dying"]
+			statusEffects: ["dying"],
 		},
 	];
 
