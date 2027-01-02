@@ -49,7 +49,7 @@ export default defineConfig([
 			},
 
 			ecmaVersion: "latest",
-      		sourceType: "module",
+			sourceType: "module",
 		},
 		rules: {
 			// "no-undef": "off",
