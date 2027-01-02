@@ -118,7 +118,10 @@ export class HealthEstimate {
 			|| (this.settings.showDescriptionTokenType === 2 && token.actor?.hasPlayerOwner)
 			|| this.provider.filteredTypes.includes(token.actor.type)
 			|| this.provider.breakCondition(token)
-		) return;
+		) {
+			this.clearOverlay(token);
+			return;
+		}
 
 		// Create PIXI
 		try {
@@ -167,11 +170,13 @@ export class HealthEstimate {
 			estimate.destroy();
 			delete this._cache[token.document.id];
 		}
-		this._handleOverlay(token, this.showCondition(token.hover));
 	}
 
 	clearOverlays() {
-		canvas.tokens?.placeables.forEach((token) => this.clearOverlay(token));
+		canvas.tokens?.placeables.forEach((token) => {
+			this.clearOverlay(token);
+			this._handleOverlay(token, this.showCondition(token.hover));
+		});
 	}
 
 	/**
