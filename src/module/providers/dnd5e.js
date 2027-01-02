@@ -55,6 +55,10 @@ export default class dnd5eEstimationProvider extends EstimationProvider {
 		return super.breakCondition(token) || this.breakAttribute(token) === null;
 	}
 
+	breakAttribute(token) {
+		return token.actor.system.attributes.hp.effectiveMax;
+	}
+
 	getTokenEstimate(token, estimation) {
 		const { creatureTypes, customCreatureTypes } = estimation;
 		const { subtype, custom } = token.actor.system.details.type;
