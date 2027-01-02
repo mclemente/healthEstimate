@@ -20,6 +20,7 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 		actions: {
 			addTable: HealthEstimateEstimationSettings.addTable,
 			deleteTable: HealthEstimateEstimationSettings.deleteTable,
+			duplicateTable: HealthEstimateEstimationSettings.duplicateTable,
 			changePrio: HealthEstimateEstimationSettings.changePrio,
 			addEstimation: HealthEstimateEstimationSettings.addEstimation,
 			deleteEstimation: HealthEstimateEstimationSettings.deleteEstimation,
@@ -153,21 +154,18 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 			estimatesTable,
 			...["actorTypes", ...extraKeys, "statusEffects", "ignoreColor"].map((id) => createInput(fields[id], inputConfig)),
 		);
-		if (index !== 0) {
-			const isLast = index === this.estimations.length - 1;
-			div.append(this.createEstimationButtons(index, isLast));
-		}
+		div.append(this.createEstimationButtons(index));
 		return div;
 	}
 
-	createEstimationButtons(idx, isLast) {
+	createEstimationButtons(idx) {
 		const container = document.createElement("div");
 		container.classList.add("flexrow", "estimation-buttons");
 
 		// Left button
 		const leftBtn = document.createElement("button");
 		leftBtn.type = "button";
-		if (idx === 1) {
+		if (idx <= 1) {
 			leftBtn.disabled = true;
 		} else {
 			leftBtn.dataset.tooltip = _loc("healthEstimate.core.estimationSettings.prioIncrease");
@@ -180,21 +178,28 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 		leftBtn.appendChild(leftIcon);
 		container.appendChild(leftBtn);
 
-		// Delete button
-		const deleteBtn = document.createElement("button");
-		deleteBtn.type = "button";
-		deleteBtn.dataset.action = "deleteTable";
-		deleteBtn.dataset.idx = idx;
-		const trashIcon = document.createElement("i");
-		trashIcon.classList.add("fas", "fa-trash");
-		deleteBtn.appendChild(trashIcon);
-		deleteBtn.append(" ", _loc("healthEstimate.core.estimationSettings.deleteTable"));
-		container.appendChild(deleteBtn);
+		for (const [action, icon, label, minIdx] of [
+			["duplicateTable", "far fa-copy", "duplicateTable"],
+			["deleteTable", "fas fa-trash", "deleteTable", 0],
+		]) {
+			const button = document.createElement("button");
+			button.type = "button";
+			button.dataset.action = action;
+			button.dataset.idx = idx;
+			if (idx <= minIdx) button.disabled = true;
+
+			const buttonIcon = document.createElement("i");
+			buttonIcon.className = icon;
+
+			button.append(buttonIcon, " ", _loc(`healthEstimate.core.estimationSettings.${label}`));
+			container.appendChild(button);
+		}
 
 		// Right button
 		const rightBtn = document.createElement("button");
 		rightBtn.type = "button";
-		if (isLast) {
+
+		if (idx <= 0 || idx === this.estimations.length - 1) {
 			rightBtn.disabled = true;
 		} else {
 			rightBtn.dataset.tooltip = _loc("healthEstimate.core.estimationSettings.prioDecrease");
@@ -272,6 +277,17 @@ export default class HealthEstimateEstimationSettings extends HealthEstimateSett
 		const { idx } = event.target.dataset ?? {};
 		this.estimations.splice(Number(idx), 1);
 		this.tabGroups.main = String(Number(idx) - 1);
+		this.render();
+	}
+
+	static duplicateTable(event) {
+		const idx = Number(event.target.dataset.idx);
+		const duplicate = foundry.utils.deepClone(this.estimations[idx]);
+
+		const label = duplicate.name || _loc("healthEstimate.core.estimationSettings.default");
+		duplicate.name = `${label} ${_loc("healthEstimate.core.estimationSettings.copy")}`;
+		this.estimations.splice(idx + 1, 0, duplicate);
+		this.tabGroups.main = String(idx + 1);
 		this.render();
 	}
 
