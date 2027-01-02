@@ -31,15 +31,6 @@ export function addMenuSetting(key, data) {
 }
 
 /**
- * Check whether the entry is an empty string or a falsey value.
- * @param string
- * @returns {boolean}
- */
-export function isEmpty(string) {
-	return !string || !string.trim().length;
-}
-
-/**
  * Repositions the token's elevation tooltip.
  * @param {Token} token 	The token being refreshed.
  * @param {Boolean} force 	Flag that enforces the default position. It is meant to avoid conflict with any modules that change the value.
